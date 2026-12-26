@@ -7,7 +7,7 @@ Sử dụng bộ dữ liệu **CIFAR-10** (60.000 ảnh màu 10 lớp) và các 
 3. **Exercise 3:** Sử dụng **TensorBoard** để theo dõi quá trình huấn luyện (Loss, Accuracy, Model Graph, Sample Images).
 
 ## 2. Cấu hình thống nhất toàn nhóm (Giai đoạn 0)
-*(Điền chính xác giá trị 3 người đã thống nhất để đảm bảo so sánh công bằng)*
+*(Điền chính xác giá trị 4 người đã thống nhất để đảm bảo so sánh công bằng)*
 * **Random Seed:** `42`
 * **Chia tập dữ liệu:** Train `45.000` / Validation `5.000` / Test `10.000`
 * **Kích thước ảnh (`Resize`):** `<224x224 hoặc 128x128>`
@@ -15,27 +15,31 @@ Sử dụng bộ dữ liệu **CIFAR-10** (60.000 ảnh màu 10 lớp) và các 
 * **Số Epochs mặc định:** `<vd: 10>`
 * **Quy tắc đặt tên run TensorBoard:** `runs/<model>_<mode>_lr<val>_bs<val>`
 
-## 3. Phân công công việc (3 thành viên)
+## 3. Phân công công việc theo Exercise (4 thành viên)
 
-| Thành viên | Chuyên ngành | Branch Git | Nhiệm vụ chính | File phụ trách | Trạng thái |
-| :--- | :--- | :--- | :--- | :--- | :---: |
-| **Nguyễn Anh Duy** | Data Science & AI | `lab02/duy-resnet` | Xây pipeline CIFAR-10, vòng lặp train/eval GPU; khảo sát **ResNet-18** (so sánh Freeze toàn bộ vs Fine-tune `layer4` + `fc`). | `src/data.py`, `src/engine.py`, `notebooks/01_resnet_transfer_vs_finetune.ipynb` | [TODO] |
-| **Phan Lê Gia Bảo** | Smart logistics | `lab02/bao-models` | **Exercise 1:** Khảo sát cấu trúc, thay lớp cuối và train **VGG** (`classifier[6]`) & **DenseNet121** (`classifier`); đo thời gian & số tham số so sánh với ResNet-18. | `src/models.py`, `notebooks/02_compare_architectures.ipynb` | [TODO] |
-| **Phạm Minh Trí** | Smart logistics | `lab02/tri-hyperparams` | **Exercise 2 & 3:** Hoàn thiện logging **TensorBoard** chuẩn cho cả nhóm; chạy ma trận chỉnh `lr` & `batch_size` trên 1 model cố định; gom `runs/` chụp biểu đồ tổng hợp. | `src/engine.py` (phần TensorBoard), `notebooks/03_hyperparameter_tuning.ipynb`, `results/` | [TODO] |
+| Thành viên | Chuyên ngành | Phần phụ trách (Slide 23) | Branch Git | Nhiệm vụ chi tiết | File phụ trách | Trạng thái |
+| :--- | :--- | :--- | :--- | :--- | :--- | :---: |
+| **Nguyễn Anh Duy** | Data Science & AI | **Baseline & Core Pipeline** *(Phần khó #1)* | `lab02/duy-baseline-core` | Xây khung dùng chung `src/data.py` (CIFAR-10 chia Train/Val/Test cố định seed, transforms, DataLoader GPU) và `src/engine.py` (vòng lặp train/eval GPU, 1-batch sanity check, lưu best checkpoint); chạy Baseline **ResNet-18** so sánh Freeze toàn bộ vs Fine-tune `layer4` + `fc`. | `src/data.py`, `src/engine.py`, `notebooks/00_baseline_resnet18.ipynb` | [TODO] |
+| **Võ Thành Đoàn** | Smart logistics | **Exercise 1: Pre-trained Models** *(Phần khó #2)* | `lab02/doan-ex1-models` | Xây trọn vẹn `src/models.py` (load `ResNet`, `VGG`, `DenseNet`, tự động thay lớp cuối `fc` / `classifier[6]` / `classifier`, cơ chế freeze/unfreeze và đếm tham số); huấn luyện & so sánh **VGG16/VGG11_BN** và **DenseNet121** với Baseline **ResNet-18** trên CIFAR-10. | `src/models.py`, `notebooks/01_ex1_pretrained_models.ipynb`, `results/metrics.csv` | [TODO] |
+| **Phan Lê Gia Bảo** | Smart logistics | **Exercise 2: Hyperparameter Tuning** | `lab02/bao-ex2-hyperparams` | Kế thừa khung `src/` từ Duy & Đoàn, giữ cố định 1 model chuẩn (`ResNet-18`) và chạy ma trận thay đổi từng siêu tham số: `learning_rate` (`0.01`, `0.001`, `0.0001`), `batch_size` (`32`, `64`, `128`), đối chứng `SGD` vs `Adam`; phân tích tốc độ hội tụ và overfitting. | `notebooks/02_ex2_hyperparameter_tuning.ipynb` | [TODO] |
+| **Phạm Minh Trí** | Smart logistics | **Exercise 3: TensorBoard Monitoring** | `lab02/tri-ex3-tensorboard` | Xây module logging TensorBoard chuẩn (`src/tb_logger.py`: `SummaryWriter`, `add_scalar`, `add_graph`, `add_image`, `add_histogram`) theo Slide 13–15; gom `runs/` của Baseline + Ex1 + Ex2 lên cùng 1 phiên TensorBoard, chụp ảnh biểu đồ vào `results/figures/` và tổng hợp báo cáo. | `src/tb_logger.py`, `notebooks/03_ex3_tensorboard_monitoring.ipynb`, `results/figures/` | [TODO] |
 
 ## 4. Cấu trúc thư mục
 
 ```text
 labs/lab02/
 ├── README.md
+├── requirements.txt
 ├── src/
-│   ├── data.py         # Tải & tiền xử lý CIFAR-10 (Dataset, DataLoader)
-│   ├── models.py       # Load pre-trained models, freeze/unfreeze, thay lớp cuối
-│   └── engine.py       # train_one_epoch, evaluate, lưu checkpoint & log TensorBoard
+│   ├── data.py         # Nguyễn Anh Duy: tải & tiền xử lý CIFAR-10 (Dataset, DataLoader)
+│   ├── models.py       # Võ Thành Đoàn: load ResNet/VGG/DenseNet, freeze/unfreeze, thay lớp cuối
+│   ├── engine.py       # Nguyễn Anh Duy: train_one_epoch, evaluate, 1-batch sanity check, checkpoint
+│   └── tb_logger.py    # Phạm Minh Trí: SummaryWriter logging (scalars, graph, images, histograms)
 ├── notebooks/
-│   ├── 01_resnet_transfer_vs_finetune.ipynb
-│   ├── 02_compare_architectures.ipynb
-│   └── 03_hyperparameter_tuning.ipynb
+│   ├── 00_baseline_resnet18.ipynb          # Nguyễn Anh Duy (Core & Baseline)
+│   ├── 01_ex1_pretrained_models.ipynb      # Võ Thành Đoàn (Exercise 1)
+│   ├── 02_ex2_hyperparameter_tuning.ipynb  # Phan Lê Gia Bảo (Exercise 2)
+│   └── 03_ex3_tensorboard_monitoring.ipynb # Phạm Minh Trí (Exercise 3)
 └── results/
     ├── metrics.csv     # Bảng tổng hợp kết quả tất cả các lần chạy
     └── figures/        # Ảnh chụp đồ thị TensorBoard
@@ -95,8 +99,8 @@ labs/lab02/
 * **Nhận xét chung:** `<Tóm tắt ngắn gọn model & bộ hyperparameter nào hiệu quả nhất trên CIFAR-10>`
 
 ## 8. Checklist review chéo (Không Vibecode)
-- [ ] Cả 3 thành viên đều có commit & PR được review trên GitHub.
+- [ ] Cả 4 thành viên đều có commit & PR được review trên GitHub.
 - [ ] Đã kiểm tra `optimizer.zero_grad()`, `model.eval()`, `torch.no_grad()` đúng vị trí.
 - [ ] Đã kiểm tra số tham số `requires_grad=True` khớp với chiến lược Freeze/Fine-tune.
 - [ ] Không commit thư mục `data/`, file `.pth` hay file tạm lên repo.
-- [ ] Cả 3 thành viên đều giải thích được kết quả trên biểu đồ TensorBoard.
+- [ ] Cả 4 thành viên đều giải thích được kết quả trên biểu đồ TensorBoard.

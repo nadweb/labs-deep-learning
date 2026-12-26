@@ -6,10 +6,10 @@ Repository lưu trữ mã nguồn, kết quả thực nghiệm và báo cáo cá
 
 | STT | Họ và tên | Chuyên ngành | Nhiệm vụ chính | Đầu việc cụ thể |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | Võ Thành Đoàn | Smart logistics | **Lab 1** | Thực hiện toàn bộ pipeline FashionMNIST bằng PyTorch: load data & transforms, xây mạng `nn.Module`, training loop, save/load model, thử nghiệm hyperparameter, vẽ đồ thị loss & ảnh dự đoán. |
-| 2 | Nguyễn Anh Duy | Data Science & AI | **Lab 2** | Xây pipeline CIFAR-10 (`src/data.py`), dựng khung train/eval GPU (`src/engine.py`) và chạy thực nghiệm `ResNet-18` so sánh Transfer Learning (Freeze) vs Fine-tuning (`layer4` + `fc`). |
-| 3 | Phan Lê Gia Bảo | Smart logistics | **Lab 2** | Exercise 1: Khảo sát kiến trúc, thay lớp cuối (`src/models.py`) và huấn luyện `VGG` (`classifier[6]`) & `DenseNet121` (`classifier`); đo thời gian/tham số so sánh với `ResNet-18`. |
-| 4 | Phạm Minh Trí | Smart logistics | **Lab 2** | Exercise 2 & 3: Hoàn thiện logging TensorBoard (`SummaryWriter`, scalars, graph, images), chạy ma trận tinh chỉnh `learning_rate` & `batch_size` và tổng hợp biểu đồ báo cáo. |
+| 1 | Võ Thành Đoàn | Smart logistics | **Lab 1 & Lab 2** | **Lab 1:** Toàn bộ pipeline FashionMNIST bằng PyTorch.<br>**Lab 2 — Exercise 1 (Phần khó #2):** Xây `src/models.py` (load `ResNet`, `VGG`, `DenseNet`, thay lớp cuối & Freeze/Unfreeze), chạy và so sánh `VGG` & `DenseNet121` với Baseline trên CIFAR-10. |
+| 2 | Nguyễn Anh Duy | Data Science & AI | **Lab 2** | **Lab 2 — Core Pipeline & Baseline (Phần khó #1):** Xây `src/data.py` (CIFAR-10 chống rò rỉ dữ liệu), `src/engine.py` (train/eval GPU, 1-batch sanity check, lưu checkpoint) và chạy Baseline `ResNet-18` (Freeze vs Fine-tune `layer4` + `fc`). |
+| 3 | Phan Lê Gia Bảo | Smart logistics | **Lab 2** | **Lab 2 — Exercise 2 (Hyperparameter Tuning):** Dùng khung `src/` chạy ma trận tinh chỉnh `learning_rate` (`0.01`, `0.001`, `0.0001`), `batch_size` (`32`, `64`, `128`) và `SGD` vs `Adam` trên 1 model cố định; lập bảng so sánh & phân tích hội tụ. |
+| 4 | Phạm Minh Trí | Smart logistics | **Lab 2** | **Lab 2 — Exercise 3 (TensorBoard Monitoring):** Xây `src/tb_logger.py` (`SummaryWriter`, `add_scalar`, `add_graph`, `add_image`, `add_histogram`), gom `runs/` của cả 4 người lên TensorBoard, chụp biểu đồ vào `results/figures/` và hoàn thiện báo cáo. |
 | 5 | Trần Quốc Vương | OTS | **Lab 3** | Hoàn thành Exercise 1 (Sentiment Analysis với Hugging Face) và xây pipeline tải dữ liệu, tokenization (`src/preprocess.py`) cho Exercise 2. |
 | 6 | Nguyễn Ngọc Việt Anh | Smart logistics | **Lab 3** | Hoàn thành Exercise 2: fine-tuning mô hình pre-trained (`distilbert-base-uncased`) với `TrainingArguments` + `Trainer`, đánh giá Accuracy/F1 và phân tích lỗi dự đoán. |
 
@@ -18,7 +18,7 @@ Repository lưu trữ mã nguồn, kết quả thực nghiệm và báo cáo cá
 | Lab | Chương tương ứng | Chủ đề | Phụ trách | Thư mục & Báo cáo | Trạng thái |
 | :---: | :--- | :--- | :--- | :--- | :---: |
 | **Lab 1** | Chương 2 — Practice 1 | PyTorch FashionMNIST Classification | Võ Thành Đoàn | [labs/lab01](labs/lab01/README.md) | [TODO] |
-| **Lab 2** | Chương 3 — Practice 2 | Pre-trained Models (ResNet, VGG, DenseNet) trên CIFAR-10 & TensorBoard | Nguyễn Anh Duy, Phan Lê Gia Bảo, Phạm Minh Trí | [labs/lab02](labs/lab02/README.md) | [TODO] |
+| **Lab 2** | Chương 3 — Practice 2 | Pre-trained Models (ResNet, VGG, DenseNet) trên CIFAR-10 & TensorBoard | Nguyễn Anh Duy, Phan Lê Gia Bảo, Võ Thành Đoàn, Phạm Minh Trí | [labs/lab02](labs/lab02/README.md) | [TODO] |
 | **Lab 3** | Chương 4 — Practice 3 | Hugging Face: Sentiment Analysis & Fine-tuning Binary Text Classification | Trần Quốc Vương, Nguyễn Ngọc Việt Anh | [labs/lab03](labs/lab03/README.md) | [TODO] |
 
 ## 3. Cấu trúc dự án

@@ -1,0 +1,100 @@
+# =========================
+# Python & Test caches
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# =========================
+# Virtual Environments & Secrets
+# =========================
+venv/
+.venv/
+.venv-*/
+env/
+.env
+.env.*
+!.env.example
+credentials.json
+kaggle.json
+
+# =========================
+# Jupyter & Local Scratch
+# =========================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+scratch/
+*.log
+**/internal_changes.md
+
+# =========================
+# AI Agent Config (giu local, khong push len GitHub nop bai)
+# =========================
+.agents/
+AGENTS.md
+
+# =========================
+# IDE & OS
+# =========================
+.vscode/*
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# =========================
+# Datasets & Heavy Tables (Giu cau truc thu muc, khong commit du lieu tho/lon)
+# =========================
+data/
+**/data/*
+!**/data/.gitkeep
+!**/data/README.md
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.sqlite
+*.db
+*.tar
+*.tar.gz
+*.zip
+*.7z
+
+# =========================
+# Model Checkpoints & Weights (Tru manifest JSON hoac README)
+# =========================
+checkpoints/
+**/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.bin
+*.pkl
+*.pickle
+*.safetensors
+!**/models/README.md
+!**/models/*.json
+
+# =========================
+# Run goc & TensorBoard logs giu local; whitelist evidence da kiem duyet
+# =========================
+runs/
+**/runs/
+logs/
+**/logs/
+events.out.tfevents.*
+wandb/
+**/hf_output/
+**/trainer_output/
+**/outputs/runs/*
+!**/outputs/runs/.gitkeep
+**/outputs/archives/
+**/outputs/.registry.lock
+!**/outputs/published/**

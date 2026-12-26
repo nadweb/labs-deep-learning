@@ -1,0 +1,33 @@
+# Environment manifest for Deep Learning Labs Monorepo
+# Luu y: KHONG ghi `python==x.y.z` vi khong phai cu phap pip hop le.
+# Derived Python requirement (giao Requires-Python cua cac pin ben duoi):
+#   Requires-Python: >=3.10
+# Verified local build: CPython 3.13.3 (64-bit)
+# Windows Local GPU: cai PyTorch ban CUDA truoc tai https://pytorch.org/get-started/locally/
+
+# Core Configuration & Testing (Bat buoc cho L0 va test suite)
+PyYAML>=6.0
+pytest>=8.0
+packaging>=24.0
+
+# Deep Learning, Computer Vision, NLP & Visualization (Dung cho Lab 1 - Lab 3)
+# Bo comment cac dong duoi day khi cai dat moi truong thuc nghiem chung:
+# torch>=2.5
+# torchvision>=0.20
+# numpy>=2.0
+# pandas>=2.2
+# Pillow>=10.0
+# matplotlib>=3.8
+# seaborn>=0.13
+# scikit-learn>=1.5
+# tqdm>=4.66
+# tensorboard>=2.16
+# protobuf>=4.25
+# transformers>=4.46
+# datasets>=3.0
+# evaluate>=0.4
+# accelerate>=1.0
+# sentencepiece>=0.2
+# jupyter>=1.0
+# ipykernel>=6.29
+# ipywidgets>=8.1

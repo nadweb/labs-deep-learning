@@ -10,9 +10,9 @@
 
 ## 2. Phân công công việc (1 thành viên)
 
-| Thành viên | Branch Git | Nhiệm vụ | File phụ trách | Trạng thái |
-| :--- | :--- | :--- | :--- | :---: |
-| `<Tên thành viên>` | `lab01/<ten>-fashionmnist` | Thực hiện toàn bộ pipeline FashionMNIST: load data & transforms, xây mạng `nn.Module`, vòng lặp train/eval, save/load model, thử nghiệm hyperparameter, vẽ đồ thị loss & ảnh dự đoán. | `src/data.py`, `src/model.py`, `notebooks/01_fashionmnist_classification.ipynb`, `results/figures/` | [TODO] |
+| Thành viên | Chuyên ngành | Branch Git | Nhiệm vụ | File phụ trách | Trạng thái |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| **Võ Thành Đoàn** | Smart logistics | `lab01/doan-fashionmnist` | Thực hiện toàn bộ pipeline FashionMNIST: load data & transforms, xây mạng `nn.Module`, vòng lặp train/eval, save/load model, thử nghiệm hyperparameter, vẽ đồ thị loss & ảnh dự đoán. | `src/data.py`, `src/model.py`, `notebooks/01_fashionmnist_classification.ipynb`, `results/figures/` | [TODO] |
 
 > **Review chéo (Không Vibecode):** Sau khi hoàn thành, tạo Pull Request vào `main` để 1 thành viên khác trong nhóm đọc code, kiểm tra kết quả và review trước khi merge.
 

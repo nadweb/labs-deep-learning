@@ -14,10 +14,10 @@
 
 ## 2. Phân công công việc (2 thành viên — Cân bằng khối lượng)
 
-| Thành viên | Branch Git | Nhiệm vụ chính | File phụ trách | Trạng thái |
-| :--- | :--- | :--- | :--- | :---: |
-| **Thành viên 1** (`<Tên>`) | `lab03/<ten1>-sentiment-data` | • Làm trọn vẹn **Exercise 1**: Sentiment Analysis (cả `pipeline` và tokenize/inference thủ công trên nhiều câu mẫu).<br>• Làm phần **Data & Preprocessing của Exercise 2**: tải dataset nhị phân (`imdb` hoặc `sst2`), thống kê độ dài/nhãn, viết hàm tokenize + `dataset.map()` + `DataCollatorWithPadding` chuẩn cho Thành viên 2 dùng. | `notebooks/01_sentiment_analysis.ipynb`, `src/preprocess.py` | [TODO] |
-| **Thành viên 2** (`<Tên>`) | `lab03/<ten2>-finetune-eval` | • Làm phần **Fine-tuning & Evaluation của Exercise 2**: load model (`AutoModelForSequenceClassification`, `num_labels=2`), viết `compute_metrics` bằng `evaluate` (`accuracy`, `f1`), cấu hình `TrainingArguments` + `Trainer`, fine-tune trên GPU local (`fp16=True`), đánh giá trước vs sau fine-tune và phân tích mẫu dự đoán sai. | `src/train_eval.py`, `notebooks/02_finetune_binary_classification.ipynb`, `results/figures/` | [TODO] |
+| Thành viên | Chuyên ngành | Branch Git | Nhiệm vụ chính | File phụ trách | Trạng thái |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| **Trần Quốc Vương** | OTS | `lab03/vuong-sentiment-data` | Làm trọn vẹn **Exercise 1** (Sentiment Analysis dùng cả `pipeline` và tokenize/inference thủ công trên nhiều câu mẫu) và phần **Data & Preprocessing của Exercise 2** (`imdb`/`sst2`, thống kê độ dài/nhãn, `AutoTokenizer`, `dataset.map()`, `DataCollatorWithPadding`). | `notebooks/01_sentiment_analysis.ipynb`, `src/preprocess.py` | [TODO] |
+| **Nguyễn Ngọc Việt Anh** | Smart logistics | `lab03/vietanh-finetune-eval` | Làm phần **Fine-tuning & Evaluation của Exercise 2**: load model (`AutoModelForSequenceClassification`, `num_labels=2`), viết `compute_metrics` bằng `evaluate` (`accuracy`, `f1`), cấu hình `TrainingArguments` + `Trainer`, fine-tune trên GPU local (`fp16=True`), đánh giá trước vs sau fine-tune và phân tích mẫu dự đoán sai. | `src/train_eval.py`, `notebooks/02_finetune_binary_classification.ipynb`, `results/figures/` | [TODO] |
 
 > **Phối hợp 2 người:** Thống nhất trước tên `model_checkpoint` (gợi ý `distilbert-base-uncased` cho nhẹ VRAM GPU local), tên `dataset` và `max_length` (vd `256` hoặc `512`) ngay từ đầu để `src/preprocess.py` khớp 100% với `src/train_eval.py`.
 

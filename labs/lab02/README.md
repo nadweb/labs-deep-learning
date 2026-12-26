@@ -17,11 +17,11 @@ Sử dụng bộ dữ liệu **CIFAR-10** (60.000 ảnh màu 10 lớp) và các 
 
 ## 3. Phân công công việc (3 thành viên)
 
-| Thành viên | Branch Git | Nhiệm vụ chính | File phụ trách | Trạng thái |
-| :--- | :--- | :--- | :--- | :---: |
-| **Thành viên A** (`<Tên>`) | `lab02/memberA-resnet` | Xây pipeline CIFAR-10, vòng lặp train/eval GPU; khảo sát **ResNet-18** (so sánh Freeze toàn bộ vs Fine-tune `layer4` + `fc`). | `src/data.py`, `src/engine.py`, `notebooks/01_resnet_transfer_vs_finetune.ipynb` | [TODO] |
-| **Thành viên B** (`<Tên>`) | `lab02/memberB-models` | **Exercise 1:** Khảo sát cấu trúc, thay lớp cuối và train **VGG** (`classifier[6]`) & **DenseNet121** (`classifier`); đo thời gian & số tham số so sánh với ResNet-18. | `src/models.py`, `notebooks/02_compare_architectures.ipynb` | [TODO] |
-| **Thành viên C** (`<Tên>`) | `lab02/memberC-hyperparams` | **Exercise 2 & 3:** Hoàn thiện logging **TensorBoard** chuẩn cho cả nhóm; chạy ma trận chỉnh `lr` & `batch_size` trên 1 model cố định; gom `runs/` chụp biểu đồ tổng hợp. | `src/engine.py` (phần TensorBoard), `notebooks/03_hyperparameter_tuning.ipynb`, `results/` | [TODO] |
+| Thành viên | Chuyên ngành | Branch Git | Nhiệm vụ chính | File phụ trách | Trạng thái |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| **Nguyễn Anh Duy** | Data Science & AI | `lab02/duy-resnet` | Xây pipeline CIFAR-10, vòng lặp train/eval GPU; khảo sát **ResNet-18** (so sánh Freeze toàn bộ vs Fine-tune `layer4` + `fc`). | `src/data.py`, `src/engine.py`, `notebooks/01_resnet_transfer_vs_finetune.ipynb` | [TODO] |
+| **Phan Lê Gia Bảo** | Smart logistics | `lab02/bao-models` | **Exercise 1:** Khảo sát cấu trúc, thay lớp cuối và train **VGG** (`classifier[6]`) & **DenseNet121** (`classifier`); đo thời gian & số tham số so sánh với ResNet-18. | `src/models.py`, `notebooks/02_compare_architectures.ipynb` | [TODO] |
+| **Phạm Minh Trí** | Smart logistics | `lab02/tri-hyperparams` | **Exercise 2 & 3:** Hoàn thiện logging **TensorBoard** chuẩn cho cả nhóm; chạy ma trận chỉnh `lr` & `batch_size` trên 1 model cố định; gom `runs/` chụp biểu đồ tổng hợp. | `src/engine.py` (phần TensorBoard), `notebooks/03_hyperparameter_tuning.ipynb`, `results/` | [TODO] |
 
 ## 4. Cấu trúc thư mục
 

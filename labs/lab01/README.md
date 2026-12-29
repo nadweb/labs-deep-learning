@@ -63,28 +63,31 @@ Mô hình đạt được kết quả sau quá trình huấn luyện:
 
 ### Hình ảnh minh họa
 
+
+### Hình ảnh minh họa
+
 #### 1. Đồ thị Loss
 
 <p align="center">
-  <img src="notebooks/results/figures/loss_curve.png" width="420" alt="Loss Curve">
+  <img src="notebooks/results/figures/loss_curve.png" width="600" alt="Loss Curve">
 </p>
 
 #### 2. Đồ thị Accuracy
 
 <p align="center">
-  <img src="notebooks/results/figures/accuray_curve.png" width="420" alt="Accuracy Curve">
+  <img src="notebooks/results/figures/accuray_curve.png" width="600" alt="Accuracy Curve">
 </p>
 
 #### 3. Ma trận nhầm lẫn (Confusion Matrix)
 
 <p align="center">
-  <img src="notebooks/results/figures/confusion_matrix.png" width="480" alt="Confusion Matrix">
+  <img src="notebooks/results/figures/confusion_matrix.png" width="650" alt="Confusion Matrix">
 </p>
 
 #### 4. Dự đoán thực tế
 
 <p align="center">
-  <img src="notebooks/results/figures/demo_predict.png" width="520" alt="Demo Predict">
+  <img src="notebooks/results/figures/demo_predict.png" width="700" alt="Demo Predict">
 </p>
 
 ## 5. Hướng dẫn cài đặt và chạy

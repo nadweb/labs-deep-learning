@@ -6,7 +6,7 @@ Dự án này tập trung vào việc xây dựng và huấn luyện một mạn
 
 Mục tiêu của dự án là thực hiện đầy đủ quy trình xây dựng mô hình Deep Learning:
 
-- Tải và tiền xử lý dữ liệu (sử dụng `KaggleHub`, `DataLoader`, `TensorDataset`).
+- Tải và tiền xử lý dữ liệu (Sử dụng `KaggleHub`, `DataLoader`, `TensorDataset`).
 - Áp dụng kỹ thuật tăng cường dữ liệu (Data Augmentation) trực tiếp trên GPU.
 - Xây dựng kiến trúc mạng CNN (`nn.Module`).
 - Huấn luyện và đánh giá mô hình.
@@ -20,16 +20,16 @@ lab01/
 ├── requirements.txt
 ├── src/
 │   └── model.py
-├── notebooks/
-│   ├── fashion_minist_classification.ipynb
-│   ├── models/
-│   └── results/
-│       ├── classification_report.csv
-│       └── figures/
-│           ├── loss_curve.png
-│           ├── accuray_curve.png
-│           ├── confusion_matrix.png
-│           └── demo_predict.png
+└── notebooks/
+    ├── fashion_minist_classification.ipynb
+    ├── models/
+    └── results/
+        ├── classification_report.csv
+        └── figures/
+            ├── loss_curve.png
+            ├── accuray_curve.png
+            ├── confusion_matrix.png
+            └── demo_predict.png
 ```
 
 ## 3. Kiến trúc mô hình
@@ -37,14 +37,17 @@ lab01/
 Mô hình `FashionMinistCNN` bao gồm các thành phần:
 
 - **Data Augmentation (chỉ khi training):**
+
   - `RandomAffine`: Xoay, dịch chuyển và thu phóng ngẫu nhiên.
   - `RandomErasing`: Xóa ngẫu nhiên một vùng nhỏ trên ảnh để tăng độ bền vững.
 
 - **Feature Extraction (CNN Layers):**
+
   - **Conv Layer 1:** 1 → 32 channels, kernel 3×3, padding 1 + ReLU + MaxPool 2×2.
   - **Conv Layer 2:** 32 → 64 channels, kernel 3×3, padding 1 + ReLU + MaxPool 2×2.
 
 - **Classification (Fully Connected Layers):**
+
   - Flatten → Dense (128 units) + ReLU + Dropout (0.5) → Output (10 logits).
 
 ## 4. Kết quả thực nghiệm
@@ -64,22 +67,19 @@ Mô hình đạt được kết quả sau quá trình huấn luyện:
 
 #### 1. Đồ thị Loss & Accuracy
 
-<p align="center">
-  <img src="notebooks/results/figures/loss_curve.png" width="45%" alt="Loss Curve">
-  <img src="notebooks/results/figures/accuray_curve.png" width="45%" alt="Accuracy Curve">
-</p>
+\<p align="center">   \<img src="notebooks/results/figures/loss_curve.png" width="300" alt="Loss Curve">   \<img src="notebooks/results/figures/accuray_curve.png" width="300" alt="Accuracy Curve"> \</p>
 
 #### 2. Ma trận nhầm lẫn (Confusion Matrix)
 
-<p align="center">
-  <img src="notebooks/results/figures/confusion_matrix.png" width="50%" alt="Confusion Matrix">
-</p>
+\<p align="center">
+&#x20; \<img src="notebooks/results/figures/confusion_matrix.png" width="350" alt="Confusion Matrix">
+\</p>
 
 #### 3. Dự đoán thực tế
 
-<p align="center">
-  <img src="notebooks/results/figures/demo_predict.png" width="60%" alt="Demo Predict">
-</p>
+\<p align="center">
+&#x20; \<img src="notebooks/results/figures/demo_predict.png" width="400" alt="Demo Predict">
+\</p>
 
 ## 5. Hướng dẫn cài đặt và chạy
 
@@ -93,3 +93,6 @@ Mô hình đạt được kết quả sau quá trình huấn luyện:
 
    Mở file `notebooks/fashion_minist_classification.ipynb` bằng VS Code hoặc Jupyter Notebook và chạy tuần tự các cell.
 
+## 6. Thành viên thực hiện
+
+- **Võ Thành Đoàn** – Chuyên ngành Smart Logistics.

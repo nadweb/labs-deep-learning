@@ -1,22 +1,14 @@
-# Environment manifest for lab01
-# Luu y: KHONG ghi `python==x.y.z` vi khong phai cu phap pip hop le.
-# Derived Python requirement (giao Requires-Python cua cac pin ben duoi):
-#   Requires-Python: >=3.10
-# Verified local build: CPython 3.13.3 (64-bit)
-# Remote/Kaggle runtime: ghi nhan cu the trong outputs/runs/<run_id>/environment_snapshot.json
-# Windows Local GPU: cai torch/torchvision ban CUDA truoc tai https://pytorch.org/get-started/locally/
 
-# Core Configuration & Testing (Nen tang bat buoc cua L0)
-PyYAML>=6.0
-pytest>=8.0
-packaging>=24.0
 
 # Deep Learning & Visualization (Lab 1: PyTorch FashionMNIST Classification)
 torch>=2.5
 torchvision>=0.20
 numpy>=2.0
+pandas>=2.2
 matplotlib>=3.8
+seaborn>=0.13
 scikit-learn>=1.5
+kagglehub>=0.3
 tqdm>=4.66
 jupyter>=1.0
 ipykernel>=6.29

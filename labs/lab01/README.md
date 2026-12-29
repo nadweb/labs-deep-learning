@@ -1,63 +1,70 @@
-# Lab 1 — PyTorch FashionMNIST Classification (Practice 1, Chương 2)
+# Phân loại hình ảnh FashionMNIST với PyTorch
 
-## 1. Mục tiêu
-* Làm quen quy trình đầy đủ trong PyTorch: Tensors, `Dataset`/`DataLoader`, `Transforms`, xây dựng mạng Neural Network (`nn.Module`), Autograd, Optimization Loop, Save & Load model.
-* Phân loại ảnh quần áo trên tập dữ liệu **FashionMNIST** (10 lớp, ảnh xám 28×28).
-* Thực hiện đầy đủ 3 yêu cầu trong mục **Tasks (Slide 19, Chương 2)**:
-  1. Thử nghiệm thay đổi kiến trúc mạng và siêu tham số (hyperparameters).
-  2. Trực quan hóa đồ thị Loss (và Accuracy).
-  3. Hiển thị ảnh dự đoán so với nhãn thực tế (Predicted vs Actual).
+Dự án này tập trung vào việc xây dựng và huấn luyện một mạng nơ-ron tích chập (CNN) sử dụng thư viện **PyTorch** để phân loại các hình ảnh trang phục từ bộ dữ liệu **FashionMNIST**.
 
-## 2. Phân công công việc (1 thành viên)
+## 1. Giới thiệu tổng quan
+Mục tiêu của dự án là thực hiện đầy đủ quy trình xây dựng mô hình Deep Learning:
+- Tải và tiền xử lý dữ liệu (Sử dụng `KaggleHub`, `DataLoader`, `TensorDataset`).
+- Áp dụng kỹ thuật tăng cường dữ liệu (Data Augmentation) trực tiếp trên GPU.
+- Xây dựng kiến trúc mạng CNN (`nn.Module`).
+- Huấn luyện và đánh giá mô hình.
+- Trực quan hóa kết quả (Loss, Accuracy, Confusion Matrix).
 
-| Thành viên | Chuyên ngành | Branch Git | Nhiệm vụ | File phụ trách | Trạng thái |
-| :--- | :--- | :--- | :--- | :--- | :---: |
-| **Võ Thành Đoàn** | Smart logistics | `lab01/doan-fashionmnist` | Thực hiện toàn bộ pipeline FashionMNIST: load data & transforms, xây mạng `nn.Module`, vòng lặp train/eval, save/load model, thử nghiệm hyperparameter, vẽ đồ thị loss & ảnh dự đoán. | `src/data.py`, `src/model.py`, `notebooks/01_fashionmnist_classification.ipynb`, `results/figures/` | [TODO] |
-
-> **Review chéo (Không Vibecode):** Sau khi hoàn thành, tạo Pull Request vào `main` để 1 thành viên khác trong nhóm đọc code, kiểm tra kết quả và review trước khi merge.
-
-## 3. Cấu trúc thư mục
-
+## 2. Cấu trúc thư mục
 ```text
-labs/lab01/
-├── README.md
+lab01/
+├── README.md               # Hướng dẫn dự án
+├── requirements.txt        # Các thư viện cần thiết
 ├── src/
-│   ├── data.py         # Tải FashionMNIST, transforms, chia train/val/test DataLoader
-│   └── model.py        # Định nghĩa kiến trúc Neural Network (nn.Module)
+│   └── model.py            # Định nghĩa kiến trúc CNN (FashionMinistCNN)
 ├── notebooks/
-│   └── 01_fashionmnist_classification.ipynb  # Train, thử nghiệm, save/load, vẽ biểu đồ
-└── results/
-    └── figures/        # Đồ thị loss và ảnh predicted vs actual
+│   ├── fashion_minist_classification.ipynb  # Notebook thực hiện toàn bộ pipeline
+│   ├── models/             # Lưu trữ trọng số mô hình (.pth)
+│   └── results/            # Kết quả thực nghiệm
+│       ├── classification_report.csv
+│       └── figures/        # Biểu đồ và hình ảnh minh họa
 ```
 
-## 4. Cách chạy lại thực nghiệm (Local VS Code + GPU)
+## 3. Kiến trúc mô hình
+Mô hình `FashionMinistCNN` bao gồm các thành phần:
+- **Data Augmentation (chỉ khi training):**
+    - `RandomAffine`: Xoay, dịch chuyển và thu phóng ngẫu nhiên.
+    - `RandomErasing`: Xóa ngẫu nhiên một vùng nhỏ trên ảnh để tăng độ bền vững.
+- **Feature Extraction (CNN Layers):**
+    - **Conv Layer 1:** 1 -> 32 channels, kernel 3x3, padding 1 + ReLU + MaxPool 2x2.
+    - **Conv Layer 2:** 32 -> 64 channels, kernel 3x3, padding 1 + ReLU + MaxPool 2x2.
+- **Classification (Fully Connected Layers):**
+    - Flatten -> Dense (128 units) + ReLU + Dropout (0.5) -> Output (10 logits).
 
-```powershell
-# Từ thư mục gốc labs-deep-learning (đã kích hoạt .venv)
-cd labs/lab01
-# Mở notebooks/01_fashionmnist_classification.ipynb trong VS Code (chọn kernel .venv) và chạy tuần tự các cell
-```
+## 4. Kết quả thực nghiệm
+Mô hình đạt được kết quả ấn tượng sau quá trình huấn luyện:
+- **Độ chính xác (Accuracy):** **90.72%** trên tập Test.
+- **Optimizer:** Adam (Learning Rate: 0.001).
+- **Kỹ thuật tránh Overfitting:** Dropout (0.5) và Data Augmentation.
 
-## 5. Kết quả thực nghiệm
+### Hiệu năng theo từng lớp (F1-Score):
+- **Tốt nhất:** `Bag` (98.66%), `Trouser` (98.60%), `Sandal` (98.29%).
+- **Thấp nhất:** `Shirt` (70.68%) - thường bị nhầm lẫn với `T-shirt/Top` và `Coat`.
 
-| Thí nghiệm | Kiến trúc mạng | Optimizer | Learning Rate | Batch Size | Epochs | Test Accuracy (%) |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| Exp 1 (Baseline) | `<vd: MLP 784->256->128->10>` | `<SGD/Adam>` | `0.001` | `64` | `10` | `<điền sau>` |
-| Exp 2 (Đổi kiến trúc / LR) | `<vd: thêm Dropout / CNN 2 conv>` | `<Adam>` | `0.001` | `64` | `10` | `<điền sau>` |
-| Exp 3 (Save & Load kiểm chứng) | Load lại từ `model.pth` | — | — | — | — | `<khớp Exp tốt nhất>` |
+### Hình ảnh minh họa:
 
-### Hình ảnh minh họa
-*(Lưu ảnh vào `results/figures/` rồi mở comment các dòng dưới đây)*
-* **Đồ thị Training/Validation Loss:**
-  <!-- ![Loss Curve](results/figures/loss_curve.png) -->
-* **Ảnh Predicted vs Actual:**
-  <!-- ![Predicted vs Actual](results/figures/predicted_vs_actual.png) -->
+#### 1. Đồ thị Loss & Accuracy
+![Loss Curve](notebooks/results/figures/loss_curve.png)
+![Accuracy Curve](notebooks/results/figures/accuray_curve.png)
 
-## 6. Nhật ký lỗi & Nhận xét
-* `<Ghi nhận xét về độ chính xác, các lớp dễ bị nhầm lẫn (vd: Shirt vs T-shirt/Coat), lỗi gặp phải khi tự code và cách khắc phục>`
+#### 2. Ma trận nhầm lẫn (Confusion Matrix)
+![Confusion Matrix](notebooks/results/figures/confusion_matrix.png)
 
-## 7. Checklist tự kiểm tra (Không Vibecode)
-- [ ] Đã kiểm tra `model.eval()` và `torch.no_grad()` khi đánh giá tập Test.
-- [ ] Đã chứng minh Save (`torch.save(model.state_dict(), ...)`) và Load lại model cho ra đúng Accuracy.
-- [ ] Có ít nhất 2 cấu hình kiến trúc/hyperparameter để so sánh.
-- [ ] PR đã được ít nhất 1 thành viên khác review trước khi merge vào `main`.
+#### 3. Dự đoán thực tế
+![Demo Predict](notebooks/results/figures/demo_predict.png)
+
+## 5. Hướng dẫn cài đặt và chạy
+1. **Cài đặt môi trường:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **Chạy dự án:**
+   Mở file `notebooks/fashion_minist_classification.ipynb` bằng VS Code hoặc Jupyter Notebook và chạy tuần tự các cell.
+
+## 6. Thành viên thực hiện
+- **Võ Thành Đoàn** - Chuyên ngành Smart Logistics.

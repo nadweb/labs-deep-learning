@@ -1,0 +1,4 @@
+model,trial,optimizer_name,learning_rate,batch_size,weight_decay,epoch,train_loss,train_accuracy,val_loss,val_accuracy
+resnet18,4,Adam,0.001,16,0.0,3,0.0626418355833739,0.977,0.03998525694478303,0.99
+vgg16,1,Adam,0.001,32,0.0,5,0.004142955168150365,1.0,0.0331152915507555,0.99
+densenet121,4,Adam,0.001,16,0.0,5,0.0228854596670717,0.9935,0.032754866958595814,0.99
